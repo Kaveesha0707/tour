@@ -1,0 +1,104 @@
+/* Airport taxi & private transfers ("Your ride in Sri Lanka") – ported from the live home page section #taxi-booking. */
+
+.ctx{--t:#00bb98;--td:#009e81;--c:#fd4c5c;--k:#0f1f2e;--n:#0b1a2a;font-family:var(--font-poppins),Poppins,sans-serif;position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,rgba(0,187,152,.25),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(253,76,92,.16),transparent 60%),linear-gradient(160deg,#0b1a2a 0%,#10263a 100%);padding:90px 20px;color:#dfe9ef;overflow-anchor:none}
+.ctx *{box-sizing:border-box}
+.ctx-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.ctx-eye{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:30px;background:rgba(0,187,152,.14);border:1px solid rgba(0,187,152,.4);color:#7ff0d9;font-size:13px;font-weight:600;letter-spacing:.4px}
+.ctx h2{color:#fff!important;font-size:46px;line-height:1.12;font-weight:800;margin:18px 0 16px;letter-spacing:-.5px}
+.ctx h2 em{font-style:normal;color:var(--t)}
+.ctx-lead{font-size:17px;line-height:1.7;color:#b9cad6;margin:0 0 28px;max-width:560px}
+.ctx-ben{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ctx-ben li{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:16px;margin:0}
+.ctx-ben b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.ctx-ben span{font-size:13px;color:#9fb3c1;line-height:1.5}
+.ctx-air{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ctx-air span{font-size:12.5px;color:#cfe;background:rgba(255,255,255,.06);border-radius:30px;padding:6px 12px}
+.ctx-card{background:#fff;border-radius:26px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--k);position:relative}
+.ctx-steps{display:flex;align-items:center;gap:8px;margin-bottom:20px}
+.ctx-steps div{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#9aa7b2;white-space:nowrap}
+.ctx-steps div i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#eef3f5;color:#7c8a95;font-size:12px}
+.ctx-steps div.on{color:var(--k)}.ctx-steps div.on i{background:var(--t);color:#fff}
+.ctx-steps div.done i{background:#d6f5ee;color:var(--td)}
+.ctx-steps hr{flex:1;border:0;border-top:1.5px dashed #dbe3e8;margin:0;min-width:12px}
+.ctx-tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#f1f5f7;border-radius:14px;padding:5px;gap:4px;margin-bottom:18px}
+.ctx button.ctx-tab{border:0!important;background:transparent!important;color:#5d6b77!important;padding:11px 6px!important;border-radius:10px!important;font:600 13.5px var(--font-poppins),Poppins,sans-serif!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important;line-height:1.2!important;box-shadow:none!important}
+.ctx button.ctx-tab.on{background:#fff!important;color:var(--k)!important;box-shadow:0 4px 12px rgba(15,31,46,.1)!important}
+.ctx-lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:#6c7a86;margin:0 0 7px}
+.ctx-f{position:relative;margin-bottom:14px}
+.ctx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ctx-in2{position:relative}
+.ctx-in2 .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.75;pointer-events:none}
+.ctx input,.ctx select,.ctx textarea{width:100%;height:50px;border:1.5px solid #e3e9ed!important;background:#f7fafb!important;border-radius:12px!important;padding:0 14px 0 42px!important;font:500 15px var(--font-poppins),Poppins,sans-serif!important;color:var(--k)!important;outline:none;box-shadow:none!important;margin:0!important;-webkit-appearance:none;appearance:none}
+.ctx select{background-image:linear-gradient(45deg,transparent 50%,#7c8a95 50%),linear-gradient(135deg,#7c8a95 50%,transparent 50%)!important;background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px!important;background-size:5px 5px!important;background-repeat:no-repeat!important}
+.ctx textarea{height:84px;padding:12px 14px!important;resize:vertical}
+.ctx input:focus,.ctx select:focus,.ctx textarea:focus{border-color:var(--t)!important;background:#fff!important;box-shadow:0 0 0 4px rgba(0,187,152,.12)!important}
+.ctx .bad{border-color:var(--c)!important;background:#fff6f7!important}
+.ctx-swap{position:absolute;right:12px;top:-6px;z-index:3;width:34px;height:34px;border-radius:50%;border:1.5px solid #e3e9ed!important;background:#fff!important;color:var(--td)!important;cursor:pointer;font-size:16px!important;padding:0!important;line-height:1!important;box-shadow:0 4px 10px rgba(0,0,0,.06)!important}
+.ctx-sug{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border:1px solid #e3e9ed;border-radius:14px;box-shadow:0 18px 40px rgba(15,31,46,.16);max-height:260px;overflow:auto;z-index:20;display:none;padding:6px}
+.ctx-sug.open{display:block}
+.ctx-sug div{padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.ctx-sug div small{color:#8b98a3;margin-left:auto;font-size:12px}
+.ctx-sug div:hover,.ctx-sug div.act{background:#eefaf7}
+.ctx-btn{width:100%;height:54px;border:0!important;border-radius:14px!important;background:linear-gradient(135deg,var(--t),var(--td))!important;color:#fff!important;font:700 16px var(--font-poppins),Poppins,sans-serif!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important;box-shadow:0 12px 26px rgba(0,187,152,.35)!important;padding:0!important;margin-top:4px}
+.ctx-btn:hover{filter:brightness(1.05)}
+.ctx-back{background:none!important;border:0!important;color:#6c7a86!important;font:600 14px var(--font-poppins),Poppins,sans-serif!important;cursor:pointer;padding:12px 0 0!important;text-transform:none!important;box-shadow:none!important}
+.ctx-ok{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;color:#5d6b77}
+.ctx-ok span:before{content:"✓ ";color:var(--t);font-weight:700}
+.ctx-step{display:none}.ctx-step.on{display:block;animation:ctxIn .35s ease}
+@keyframes ctxIn{from{opacity:0}to{opacity:1}}
+.ctx-veh{display:grid;gap:10px;margin-bottom:14px}
+.ctx-veh label{display:flex;align-items:center;gap:14px;border:1.5px solid #e3e9ed;border-radius:16px;padding:12px 16px;cursor:pointer;margin:0;transition:border-color .2s,background .2s}
+.ctx-veh label:has(input:checked){border-color:var(--t);background:#f0fbf8}
+.ctx-veh input{position:absolute;opacity:0;width:0!important;height:0!important}
+.ctx-veh .vi{font-size:30px;width:46px;text-align:center}
+.ctx-veh b{display:block;font-size:15.5px}
+.ctx-veh small{display:block;font-size:12.5px;color:#7c8a95}
+.ctx-veh em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--td);background:#e4f6f1;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.ctx-veh .dis{opacity:.4;pointer-events:none}
+.ctx-ex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ctx-ex label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e3e9ed;border-radius:30px;padding:8px 14px;font-size:13.5px;cursor:pointer;margin:0}
+.ctx-ex label:has(input:checked){border-color:var(--t);background:#f0fbf8;color:var(--td)}
+.ctx-ex i.xp{font-style:normal;font-size:12px;font-weight:700;color:var(--td)}
+.ctx .ctx-ex input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!important;width:16px!important;height:16px!important;min-width:16px;padding:0!important;border:0!important;background:none!important;border-radius:4px!important;accent-color:var(--t);margin:0!important;box-shadow:none!important}
+.ctx-sum{background:#f4f8fa;border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.7;margin-bottom:14px}
+.ctx-sum b{color:var(--k)}
+.ctx-done{text-align:center;padding:20px 6px}
+.ctx-done .big{font-size:54px}
+.ctx-done h3{font-size:22px;font-weight:700;margin:8px 0;color:var(--k)}
+.ctx-done p{color:#5d6b77;font-size:15px}
+.ctx-err{color:var(--c);font-size:13px;margin:-4px 0 10px;min-height:0}
+@media(max-width:1024px){.ctx-in{display:flex;flex-direction:column;gap:0}.ctx-l{display:contents}.ctx-eye{align-self:center;order:1}.ctx h2,.ctx-lead{text-align:center!important;margin-left:auto;margin-right:auto}.ctx h2{order:2}.ctx-lead{order:3}.ctx-card{order:4;width:100%;margin-bottom:26px}.ctx-road{order:3;width:100%}.ctx-ben{order:5}.ctx-air{order:6}.ctx h2{font-size:36px}}
+@media(max-width:600px){.ctx input,.ctx select,.ctx textarea{font-size:16px!important}.ctx{padding:60px 14px}.ctx h2{font-size:30px}.ctx-lead{font-size:15.5px}.ctx-ben{grid-template-columns:1fr 1fr;gap:10px}.ctx-ben li{padding:12px}.ctx-card{padding:20px 16px;border-radius:22px}.ctx-row{grid-template-columns:1fr}.ctx button.ctx-tab{font-size:12.5px!important;padding:10px 4px!important}.ctx-steps div span{display:none}.ctx-steps div.on span{display:inline}}
+.ctx-route{display:none;font-size:13px;color:#2f6e62;background:#effaf7;border:1px dashed #bfe9de;border-radius:10px;padding:8px 12px;margin:-4px 0 14px}
+.ctx-route.on{display:block}
+.ctx-veh em.ctx-p{background:none;color:var(--k);font-size:17px;font-weight:800;padding:0;text-align:right;line-height:1.1}
+.ctx-veh em.ctx-p small{display:block;font-size:11px;font-weight:600;color:#8b98a3}
+.ctx-hrs{display:none;align-items:center;gap:8px;font-size:13.5px;margin:-6px 0 14px}
+.ctx-hrs.on{display:flex}
+.ctx .ctx-hrs select{width:auto;height:38px;padding:0 34px 0 12px!important;background-position:calc(100% - 18px) 16px,calc(100% - 13px) 16px!important}
+.ctx-tot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#0b1a2a,#163650);color:#fff;border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.ctx-tot span{font-size:13px;color:#a9c3d3;line-height:1.4}
+.ctx-tot span small{display:block;font-size:11.5px;color:#7f9bb0}
+.ctx-tot b{font-size:26px;font-weight:800;color:#7ff0d9;white-space:nowrap}
+.ctx-sum .ln{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed #dbe3e8;padding-top:6px;margin-top:6px}
+.ctx-road{position:relative;height:104px;margin:0 0 28px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.08)}
+.ctx-sky{position:absolute;left:0;right:0;bottom:30px;height:44px;opacity:.22;background-repeat:repeat-x;background-size:240px 44px;animation:ctxSky 30s linear infinite;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Cpath fill='%237ff0d9' d='M0 44V30h12V18h10v12h8V8h14v36h6V24h12v20h8V14h4l6-8 6 8h4v30h10V28h16v16h8V20h12v24h10V10h6v34h10V26h14v18h10V16h12v28h10V30h14v14z'/%3E%3C/svg%3E")}
+.ctx-palm{position:absolute;bottom:30px;font-size:22px;opacity:.5;animation:ctxPalm 9s linear infinite}
+.ctx-lane{position:absolute;left:0;right:0;bottom:0;height:30px;background:#13293d;border-top:2px solid rgba(255,255,255,.08)}
+.ctx-lane:after{content:"";position:absolute;left:0;right:0;top:13px;height:3px;background:repeating-linear-gradient(90deg,#ffc83d 0 26px,transparent 26px 52px);animation:ctxLane .6s linear infinite}
+.ctx-taxi{position:absolute;bottom:14px;left:0;width:132px;animation:ctxDrive 9s cubic-bezier(.45,.05,.55,.95) infinite}
+.ctx-taxi svg{display:block;width:100%;height:auto;animation:ctxBump .45s ease-in-out infinite alternate;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+.ctx-taxi .wh{transform-box:fill-box;transform-origin:center;animation:ctxSpin .5s linear infinite}
+.ctx-plane{position:absolute;top:10px;left:-40px;font-size:20px;opacity:.75;animation:ctxPlane 12s linear infinite}
+.ctx-pin{position:absolute;right:16px;bottom:34px;font-size:22px;animation:ctxPin 1.6s ease-in-out infinite}
+@keyframes ctxLane{to{background-position:-52px 0}}
+@keyframes ctxSky{to{background-position:-240px 0}}
+@keyframes ctxPalm{from{left:105%}to{left:-10%}}
+@keyframes ctxDrive{0%{transform:translateX(-140px)}45%,55%{transform:translateX(calc(var(--rw,480px)*.42))}100%{transform:translateX(calc(var(--rw,480px) + 20px))}}
+@keyframes ctxBump{to{transform:translateY(-2px)}}
+@keyframes ctxSpin{to{transform:rotate(360deg)}}
+@keyframes ctxPlane{0%{transform:translate(0,40px) rotate(-12deg)}100%{transform:translate(calc(var(--rw,480px) + 80px),-30px) rotate(-12deg)}}
+@keyframes ctxPin{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.ctx-road *,.ctx-road *:after{animation:none!important}.ctx-taxi{left:30%}}
+
+.ctx-veh label{position:relative}

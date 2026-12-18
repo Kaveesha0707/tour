@@ -1,0 +1,152 @@
+/* Vehicle & guide hire ("Everything you need") – ported from the live home page section #rentals. */
+.csv{--g:#0f8f86;--d:#12332e;background:#f3f7f6;padding:90px 0 60px;color:var(--d);overflow:hidden;position:relative}
+.csv *{box-sizing:border-box}
+.csv-in{max-width:1220px;margin:0 auto;padding:0 20px}
+.csv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.csv-eye{display:flex;align-items:center;gap:8px;letter-spacing:2px;font-size:12px;font-weight:700;color:var(--g);margin:0;text-transform:uppercase}
+.csv h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;margin:14px 0 0;color:var(--d);font-weight:700;letter-spacing:-.5px}
+.csv h2 em{font-style:normal;color:var(--g)}
+.csv-lead{max-width:380px;color:#5d6f6b;font-size:15px;line-height:1.7;margin:0}
+.csv-chips{display:flex;gap:10px;margin:34px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.csv-chips::-webkit-scrollbar{display:none}
+.csv-chip{border:1px solid #cfdcd9;background:#fff;border-radius:40px;padding:9px 18px;font-size:14px;font-weight:600;color:#26433e;white-space:nowrap;cursor:pointer;transition:.25s;line-height:1.2}
+.csv-chip:hover{border-color:var(--g);color:var(--g);background:#fff}
+.csv-chip.on,.csv-chip.on:hover{background:var(--d);color:#fff;border-color:var(--d)}
+.csv-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:110px 4px 18px;margin:0 -4px;scrollbar-width:none;scroll-behavior:smooth}
+.csv-track::-webkit-scrollbar{display:none}
+.csv-card{flex:0 0 340px;text-align:left;height:450px;position:relative;border-radius:28px;scroll-snap-align:start;cursor:pointer;outline:none;transition:transform .35s}
+.csv-card[hidden]{display:none}
+.csv-card:focus-visible{box-shadow:0 0 0 3px var(--g)}
+.csv-ph{position:absolute;inset:0;border-radius:28px;background-size:cover;background-position:center;overflow:hidden;box-shadow:0 20px 40px -20px rgba(10,40,35,.45)}
+.csv-ph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,27,0) 35%,rgba(8,30,27,.7))}
+.csv-veh{position:absolute;left:4%;right:4%;top:-74px;z-index:2;pointer-events:none;transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.csv-veh.im{top:-60px;height:250px;left:1%;right:1%;display:flex;align-items:flex-end;justify-content:center}
+.csv-veh.im.tall{top:-100px;height:410px}
+.csv-veh.tall img{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.csv-veh img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;opacity:0;filter:drop-shadow(0 18px 14px rgba(0,0,0,.3));transform-origin:50% 100%}
+.csv-card.in .csv-veh img{animation:csvPop .95s cubic-bezier(.2,.9,.3,1.25) forwards}
+@keyframes csvPop{0%{opacity:0;transform:translateY(70px) scale(.8)}50%{opacity:1}100%{opacity:1;transform:none}}
+.csv-tg{display:inline-flex;background:rgba(255,255,255,.16);border-radius:30px;padding:3px;margin:9px 0 0;gap:2px}
+.csv-tg button{border:0;background:transparent;color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:30px;cursor:pointer;line-height:1.3;transition:.2s}
+.csv-tg button.on{background:#fff;color:var(--d)}
+.csv-hv img{display:block;margin:0 auto;max-width:100%;max-height:310px;width:auto;height:auto;filter:drop-shadow(0 18px 16px rgba(0,0,0,.45));animation:csvPop .85s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 100%}
+
+.csv-card.in 
+
+
+.csv-card:hover .csv-veh{transform:translateY(-12px) scale(1.05)}
+
+
+
+.csv-gl{position:absolute;left:12px;right:12px;bottom:12px;border-radius:22px;padding:16px 18px 12px;background:rgba(14,48,43,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);color:#fff;z-index:3}
+.csv-tag{display:flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:1px;font-weight:700;text-transform:uppercase}
+.csv-tag i{width:28px;height:28px;border:1px solid rgba(255,255,255,.45);border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:0}
+.csv-gl h3{color:#fff;font-size:22px;margin:10px 0 2px;font-weight:700;line-height:1.2}
+.csv-gl .md{font-size:14px;opacity:.85;margin:0;line-height:1.4}
+.csv-sp{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+.csv-sp span{font-size:12px;background:rgba(255,255,255,.15);border-radius:20px;padding:3px 10px;line-height:1.5}
+.csv-ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.22);padding-top:10px;font-size:14px;font-weight:600}
+.csv-ft b{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;transition:.3s;font-size:16px}
+.csv-card:hover .csv-ft b{background:#fff;color:var(--d)}
+.csv-nav{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.csv-nav button{width:52px;height:52px;border-radius:50%;border:1px solid #d5e0dd;background:#fff;color:var(--d);font-size:20px;cursor:pointer;display:grid;place-items:center;padding:0;transition:.25s;box-shadow:0 6px 16px -8px rgba(0,0,0,.2)}
+.csv-nav button:hover{background:var(--d);color:#fff;border-color:var(--d)}
+/* modal */
+.csv-mod{position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,22,20,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.csv-mod.open{display:flex;animation:csvFade .25s}
+@keyframes csvFade{from{opacity:0}}
+@keyframes csvUp{from{opacity:0;transform:translateY(40px) scale(.97)}}
+.csv-box{background:#fff;border-radius:26px;width:min(1000px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1.08fr;position:relative;animation:csvUp .45s cubic-bezier(.2,.9,.3,1.15);color:var(--d)}
+.csv-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#eef3f2;color:var(--d);font-size:22px;cursor:pointer;z-index:5;display:grid;place-items:center;padding:0;line-height:1}
+.csv-x:hover{background:var(--d);color:#fff}
+.csv-hero{position:sticky;top:0;align-self:start;height:min(92vh,640px);background-size:cover;background-position:center;border-radius:26px 0 0 26px;color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.csv-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,30,27,.15),rgba(8,30,27,.15) 30%,rgba(8,30,27,.88) 72%)}
+.csv-hero>*{position:relative}
+.csv-hv{position:absolute;left:9%;right:9%;top:7%}
+
+
+.csv-hero h3{color:#fff;font-size:28px;margin:8px 0 2px;font-weight:700}
+.csv-hero .md{margin:0;opacity:.9}
+.csv-hero p.ds{font-size:14px;line-height:1.6;opacity:.9;margin:10px 0}
+.csv-hl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.csv-hl li:before{content:'✓';display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--g);font-size:11px;margin-right:8px;font-weight:700}
+.csv-note{margin-top:12px;font-size:13px;background:rgba(255,200,60,.2);border:1px solid rgba(255,200,60,.5);border-radius:12px;padding:8px 12px}
+.csv-fm{padding:30px 28px 24px}
+.csv-fm h4{margin:0 0 4px;font-size:22px;color:var(--d);font-weight:700}
+.csv-fm .sub{margin:0 0 18px;color:#6b7c78;font-size:14px}
+.csv-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.csv-g label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:#3d5550;margin:0}
+.csv-g .full{grid-column:1/-1}
+.csv-g input,.csv-g select,.csv-g textarea{width:100%;border:1px solid #d6e1de;border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;color:var(--d);background:#f8fbfa;outline:none;transition:.2s;min-height:46px;margin:0;box-shadow:none}
+.csv-g textarea{resize:vertical;min-height:64px}
+.csv-g input:focus,.csv-g select:focus,.csv-g textarea:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(15,143,134,.12)}
+.csv-g .bad{border-color:#e0574f!important;background:#fff6f5!important}
+.csv-seg{display:flex;gap:8px}
+.csv-seg label{flex:1;flex-direction:row;align-items:center;justify-content:center;gap:8px;border:1px solid #d6e1de;border-radius:12px;padding:11px;cursor:pointer;font-size:14px;background:#f8fbfa}
+.csv-seg input{width:auto;min-height:0;accent-color:var(--g)}
+.csv-seg label:has(input:checked){border-color:var(--g);background:#e9f6f4;color:var(--g)}
+.csv-sum{margin:16px 0 14px;background:#f1f6f5;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
+.csv-sum .ln{display:flex;justify-content:space-between;gap:10px}
+.csv-sum .tt{font-weight:700;font-size:16px;border-top:1px dashed #c9d7d4;margin-top:6px;padding-top:6px}
+.csv-go{width:100%;border:0;border-radius:14px;background:#1fae5b;color:#fff;font-size:16px;font-weight:700;padding:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:.25s}
+.csv-go:hover{background:#178f4a}
+.csv-fine{text-align:center;font-size:12.5px;color:#7a8b87;margin:10px 0 0}
+.csv-err{color:#d04a42;font-size:13px;margin:10px 0 0;min-height:0}
+.csv-ok{text-align:center;padding:40px 10px}
+.csv-ok b{display:block;font-size:22px;margin:10px 0}
+html.csv-lock,html.csv-lock body{overflow:hidden!important}
+@media(max-width:900px){.csv-box{grid-template-columns:1fr}.csv-hero{position:relative;height:auto;min-height:0;border-radius:26px 26px 0 0;justify-content:flex-start;padding-top:34px}.csv-hv{position:relative;top:auto;left:auto;right:auto;width:80%;max-width:420px;margin:0 auto 14px}}
+@media(max-width:600px){
+.csv{padding:64px 0 46px}.csv-head{display:block}.csv-lead{margin-top:14px}
+.csv-card{flex-basis:82vw;height:430px}.csv-track{padding-top:112px;gap:16px}.csv-veh{top:-62px}.csv-veh.im{top:-72px;height:220px}.csv-veh.im.tall{top:-100px;height:350px}
+.csv-mod{padding:0;align-items:flex-end}.csv-box{border-radius:24px 24px 0 0;max-height:94vh}.csv-hero{padding:30px 20px 20px}.csv-hero h3{font-size:24px}
+.csv-fm{padding:22px 18px 22px}.csv-g{grid-template-columns:1fr 1fr;gap:10px}}
+
+.csv-hero{padding:0!important;background:#12332e!important;justify-content:flex-start!important;position:relative!important;height:auto!important;min-height:100%}
+.csv-hero:before{display:none!important}
+.csv-stage{position:relative;height:300px;overflow:hidden;border-radius:26px 0 0 0;background:linear-gradient(180deg,#9fd8ec 0%,#d9f0ee 62%,#eef7f1 100%);flex:none}
+.csv-sun{position:absolute;top:24px;right:44px;width:52px;height:52px;border-radius:50%;background:radial-gradient(#fff8d6,#ffd66b);box-shadow:0 0 40px 6px rgba(255,214,107,.7)}
+.csv-cl{position:absolute;left:100%;width:86px;height:24px;background:#fff;border-radius:30px;opacity:.9;animation:csvCloud 30s linear infinite}
+.csv-cl:before{content:'';position:absolute;width:38px;height:38px;border-radius:50%;background:#fff;left:16px;top:-18px}
+.csv-cl.c1{top:44px}.csv-cl.c2{top:92px;animation-delay:-15s;opacity:.7;transform:scale(.7)}
+@keyframes csvCloud{to{left:-130px}}
+.csv-hills,.csv-near{position:absolute;left:0;right:0;bottom:62px;background-repeat:repeat-x}
+.csv-hills{height:110px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='110' viewBox='0 0 600 110'%3E%3Cpath d='M0 110V60Q60 25 130 50T260 42Q330 12 400 46T520 36Q565 28 600 60V110Z' fill='%23a9d3c2'/%3E%3Cpath d='M0 110V80Q80 58 160 76T320 70Q400 52 480 74T600 80V110Z' fill='%2388c0aa'/%3E%3C/svg%3E");background-size:600px 110px;animation:csvHills 40s linear infinite}
+.csv-near{height:90px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='90' viewBox='0 0 480 90'%3E%3Cg fill='%235f9e86'%3E%3Crect x='40' y='50' width='34' height='40' rx='3'/%3E%3Crect x='80' y='38' width='26' height='52' rx='3'/%3E%3Crect x='300' y='46' width='40' height='44' rx='3'/%3E%3C/g%3E%3Cg fill='%23367a60' stroke='%23367a60'%3E%3Cpath d='M190 90V40' stroke-width='4'/%3E%3Cpath d='M190 40q-22-4-30 8q14-8 30-8zm0 0q22-4 30 8q-14-8-30-8zm0 0q-6-16-20-20q14 4 20 20zm0 0q6-16 20-20q-14 4-20 20z'/%3E%3Cpath d='M410 90V48' stroke-width='4'/%3E%3Cpath d='M410 48q-20-4-28 7q13-7 28-7zm0 0q20-4 28 7q-13-7-28-7zm0 0q-5-14-18-18q13 4 18 18zm0 0q5-14 18-18q-13 4-18 18z'/%3E%3C/g%3E%3C/svg%3E");background-size:480px 90px;animation:csvNear 14s linear infinite}
+@keyframes csvHills{to{background-position:-600px 0}}@keyframes csvNear{to{background-position:-480px 0}}
+.csv-road{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(#3b444a,#283035);overflow:hidden}
+.csv-road:before{content:'';position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(#d8e1dd,#b9c6c1)}
+.csv-road:after{content:'';position:absolute;left:0;width:200%;top:33px;height:4px;background:repeating-linear-gradient(90deg,#f3efd9 0 34px,transparent 34px 70px);animation:csvLane .6s linear infinite}
+@keyframes csvLane{to{transform:translateX(-70px)}}
+.csv-stage .csv-hv{position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:14px;height:74%;width:auto!important;max-width:none!important;margin:0!important;display:flex;justify-content:center;align-items:flex-end;z-index:2}
+.csv-stage .csv-hv img{max-height:100%;max-width:92%;animation:csvPop .85s cubic-bezier(.2,.9,.3,1.2) both,csvBob .45s .9s ease-in-out infinite alternate}
+@keyframes csvBob{to{transform:translateY(-3px)}}
+.csv-stage.tall .csv-hv{bottom:0;height:90%}
+.csv-stage.tall .csv-hv img{animation:csvPop .85s cubic-bezier(.2,.9,.3,1.2) both;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.csv-stage.tall .csv-road:after,.csv-stage.tall .csv-near,.csv-stage.tall .csv-hills{animation-duration:0s}
+.csv-info{padding:20px 24px 24px;color:#fff;position:relative}
+@media(max-width:900px){.csv-stage{height:250px;border-radius:26px 26px 0 0}}
+@media(max-width:600px){.csv-stage{height:230px;border-radius:24px 24px 0 0}.csv-info{padding:18px 18px 20px}}
+
+.csv-ph{background:linear-gradient(180deg,#9fd8ec 0,#d6efec 150px,#5f9f7f 176px,#2f6a55 100%)}
+.csv-ph:after{background:linear-gradient(180deg,transparent 60%,rgba(8,30,27,.35))}
+.csv-ph .csv-sun{top:20px;right:28px;width:44px;height:44px}
+.csv-ph .csv-cl.c1{top:30px}.csv-ph .csv-cl.c2{top:64px}
+.csv-ph .csv-hills{top:66px;bottom:auto}
+.csv-ph .csv-near{top:86px;bottom:auto}
+.csv-ph .csv-road{top:176px;bottom:auto;height:50px}
+.csv-ph .csv-road:after{top:23px}
+.csv-card:nth-child(2n) .csv-ph .csv-cl{animation-delay:-8s}.csv-card:nth-child(3n) .csv-ph .csv-cl{animation-delay:-19s}
+.csv-card[data-id="guide"] .csv-ph .csv-road:after,.csv-card[data-id="guide"] .csv-ph .csv-hills,.csv-card[data-id="guide"] .csv-ph .csv-near{animation-duration:0s}
+@media(max-width:600px){.csv-ph{background:linear-gradient(180deg,#9fd8ec 0,#d6efec 106px,#5f9f7f 128px,#2f6a55 100%)}.csv-ph .csv-hills{top:18px}.csv-ph .csv-near{top:38px}.csv-ph .csv-road{top:128px;height:46px}.csv-ph .csv-road:after{top:21px}}
+
+.csv-track{position:relative;padding-left:calc(50% - 170px)!important;padding-right:calc(50% - 170px)!important}
+.csv-card{scroll-snap-align:center;transition:transform .55s cubic-bezier(.2,.8,.3,1),opacity .55s}
+.csv-track.cf .csv-card:not(.act){transform:scale(.88);opacity:.72}
+.csv-track.cf .csv-card:not(.act):hover{opacity:.95}
+.csv-road:after{animation:none!important}
+@media(max-width:600px){.csv-track{padding-left:calc(50% - 41vw)!important;padding-right:calc(50% - 41vw)!important}}
+.csv-ft small{display:block;font-size:11.5px;font-weight:500;opacity:.82;margin-top:2px}
+/* Labels are bold; the fields inside them are not (Tailwind makes fields inherit the label's weight). */
+.csv-g input,.csv-g select,.csv-g textarea{font-weight:400}
+.csv-seg label{font-weight:600}

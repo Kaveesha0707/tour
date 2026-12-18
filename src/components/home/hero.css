@@ -1,0 +1,51 @@
+/* Hero map styles and animations, from the live site's hero. */
+.ceg-svg { display: block; width: 100%; height: 100%; font-family: var(--font-poppins), Poppins, sans-serif; }
+
+@media (min-width: 1025px) {
+  .ceg-hero-section { min-height: 740px; padding-bottom: 60px; }
+  #cegHero { position: absolute; inset: 0; z-index: 0; }
+}
+@media (max-width: 1024px) {
+  .ceg-hero-section {
+    background-color: #14a6a0;
+    background-image:
+      linear-gradient(180deg, rgba(255,255,255,.88) 0%, rgba(255,255,255,.7) 16%, rgba(255,255,255,.15) 34%, rgba(255,255,255,0) 44%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='16'%3E%3Cpath d='M0 8 Q11.5 1 23 8 T46 8' fill='none' stroke='white' stroke-opacity='.32' stroke-width='1.6'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 60% 55%, #5fe0cf 0%, #14a6a0 55%, #0a7a83 100%);
+    background-size: auto, 46px 16px, auto;
+    background-repeat: no-repeat, repeat, no-repeat;
+    animation: cegSecWaves 10s linear infinite;
+  }
+  #cegHero { margin: 0 auto; max-width: 620px; aspect-ratio: 620 / 720; }
+  #cegHero .ceg-sea, #cegHero .ceg-waves, #cegHero .ceg-fade { display: none; }
+}
+@keyframes cegSecWaves { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, 46px 0, 0 0; } }
+
+.ceg-waves { animation: cegWaves 10s linear infinite; }
+.ceg-island { animation: cegRise 1.2s cubic-bezier(.2,.8,.3,1.1) .2s both; transform-box: fill-box; transform-origin: center; }
+.ceg-route { stroke-dasharray: 7 8; stroke-dashoffset: 1500; animation: cegDraw 4s ease 1.3s forwards; }
+.ceg-pin { cursor: pointer; opacity: 0; animation: cegPop .5s cubic-bezier(.2,.9,.3,1.4) var(--d) forwards; }
+.ceg-pin .ceg-dot { fill: #fff; stroke: #00bb98; stroke-width: 3; transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+.ceg-pin .ceg-pulse { fill: #fd4c5c; opacity: .6; transform-box: fill-box; transform-origin: center; animation: cegPulse 2.4s ease-out 3s infinite; }
+.ceg-pin .ceg-ico { font-size: 17px; pointer-events: none; }
+.ceg-pin .ceg-lab { font-size: 15px; font-weight: 700; fill: #0f2a26; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.ceg-pin:hover .ceg-dot, .ceg-pin:focus .ceg-dot { transform: scale(1.3); stroke: #fd4c5c; }
+.ceg-pin:hover .ceg-lab { fill: #fd4c5c; }
+.ceg-whale { animation: cegBob 3.5s ease-in-out infinite; }
+.ceg-whale.w2 { animation-duration: 4.5s; }
+.ceg-boat { animation: cegSail 16s ease-in-out infinite alternate; }
+.ceg-cloud.c1 { animation: cegCloud 30s linear infinite; }
+.ceg-cloud.c2 { animation: cegCloud2 36s linear infinite; }
+@keyframes cegRise { from { opacity: 0; transform: translateY(30px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes cegDraw { to { stroke-dashoffset: 0; } }
+@keyframes cegPop { 0% { opacity: 0; transform: translateY(-14px); } 100% { opacity: 1; transform: none; } }
+@keyframes cegPulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(3.4); opacity: 0; } }
+@keyframes cegWaves { from { transform: translateX(0); } to { transform: translateX(46px); } }
+@keyframes cegBob { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(10px,-6px); } }
+@keyframes cegSail { from { transform: translate(0,0); } to { transform: translate(-40px,60px); } }
+@keyframes cegCloud { from { transform: translateX(0); } to { transform: translateX(800px); } }
+@keyframes cegCloud2 { from { transform: translateX(0); } to { transform: translateX(-700px); } }
+@media (prefers-reduced-motion: reduce) {
+  #cegHero * { animation: none !important; opacity: 1 !important; }
+  .ceg-route { stroke-dashoffset: 0; }
+}
